@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>កាហ្វេខ្មែរ - Khmer Café</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kantumruy Pro', sans-serif;
+            line-height: 1.6;
+            color: #5D4037;
+            background-color: #FFF8E1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #6D4C41;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FFD54F;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: #FFF8E1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #FFD54F;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #FFD54F;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            color: #FFF8E1;
+            font-size: 1.5rem;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            padding: 60px 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #5D4037;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: #FFD54F;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Home Page */
+        .hero {
+            background: linear-gradient(rgba(109, 76, 65, 0.7), rgba(109, 76, 65, 0.7)), url('https://t4.ftcdn.net/jpg/02/34/63/15/360_F_234631550_uQIbVSDJ8xSbIBf9hEr4S6bIoNNsrW5c.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #FFF8E1;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: #FFD54F;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #FFD54F;
+            color: #5D4037;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #FFC107;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* About Page */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .team-members {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            text-align: center;
+            max-width: 200px;
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid #FFD54F;
+        }
+
+        /* Menu Page */
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .category-btn {
+            background-color: #FFF8E1;
+            border: 2px solid #6D4C41;
+            color: #6D4C41;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .category-btn.active {
+            background-color: #6D4C41;
+            color: #FFF8E1;
+        }
+
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-item-content {
+            padding: 20px;
+        }
+
+        .menu-item-title {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .menu-item h3 {
+            font-size: 1.2rem;
+            color: #5D4037;
+        }
+
+        .price {
+            color: #FFD54F;
+            font-weight: 700;
+        }
+
+        /* Contact Page */
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Kantumruy Pro', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #FFD54F;
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .info-item i {
+            color: #FFD54F;
+            margin-right: 15px;
+            font-size: 1.2rem;
+            margin-top: 5px;
+        }
+
+        .map {
+            margin-top: 40px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #5D4037;
+            color: #FFF8E1;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h3 {
+            color: #FFD54F;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #6D4C41;
+            border-radius: 50%;
+            color: #FFF8E1;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: #FFD54F;
+            color: #5D4037;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: #6D4C41;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: left 0.3s;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo" data-page="home">
+                    <i>☕</i> កាហ្វេខ្មែរ
+                </a>
+                <div class="menu-toggle" id="menuToggle">
+                    <i>≡</i>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#" data-page="home">ទំព័រដើម</a></li>
+                    <li><a href="#" data-page="about">អំពីយើង</a></li>
+                    <li><a href="#" data-page="menu">ម៉ឺនុយ</a></li>
+                    <li><a href="#" data-page="contact">ទំនាក់ទំនង</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>សូមស្វាគមន៍មកកាន់ កាហ្វេខ្មែរ</h1>
+                <p>កន្លែងដែលអ្នកអាចរីករាយជាមួយកាហ្វេឆ្ងាញ់ៗ និងបរិយាកាសស្រស់ស្អាត</p>
+                <a href="#" class="btn" data-page="menu">មើលម៉ឺនុយ</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page">
+        <div class="container">
+            <h2 class="section-title">អំពីយើង</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>រឿងរ៉ាវរបស់យើង</h3>
+                    <p>កាហ្វេខ្មែរ បានបង្កើតឡើងនៅឆ្នាំ ២០១៥ ដោយក្រុមគ្រួសារដែលមានការស្រលាញ់កាហ្វេជាយូរមកហើយ។ យើងមានបំណងបង្កើតកន្លែងដែលមនុស្សអាចជួបជុំគ្នា សម្រាក និងរីករាយជាមួយកាហ្វេដែលធ្វើពីគ្រាប់កាហ្វេខ្មែរដែលមានគុណភាពខ្ពស់។</p>
+                    
+                    <h3>បេសកកម្មរបស់យើង</h3>
+                    <p>បេសកកម្មរបស់យើងគឺផ្តល់នូវបទពិសោធន៍កាហ្វេដ៏ល្អឥតខ្ចោះ ដោយប្រើគ្រាប់កាហ្វេក្នុងស្រុកដែលមានគុណភាពខ្ពស់ និងគោរពតម្លៃបេតិកភណ្ឌវប្បធម៌ខ្មែរ។</p>
+                    
+                    <h3>ក្រុមរបស់យើង</h3>
+                    <p>ក្រុមកាហ្វេខ្មែររបស់យើងមានអ្នកជំនាញក្នុងវិស័យកាហ្វេដែលមានបទពិសោធន៍ជាច្រើនឆ្នាំ និងមានការស្នេហាចំពោះការផ្តល់នូវសេវាកម្មដ៏ល្អឥតខ្ចោះដល់អតិថិជន។</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2047&q=80" alt="កាហ្វេខ្មែរ">
+                </div>
+            </div>
+            
+            <div class="team-members">
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="អ្នកគ្រប់គ្រង">
+                    <h4>សោភ័ណ្ឌ</h4>
+                    <p>អ្នកគ្រប់គ្រង</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="អ្នកធ្វើកាហ្វេ">
+                    <h4>វត្ថា</h4>
+                    <p>អ្នកធ្វើកាហ្វេ</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="អ្នកធ្វើនំ">
+                    <h4>ស្រីណារ៉ែត</h4>
+                    <p>អ្នកធ្វើនំ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Page -->
+    <section id="menu" class="page">
+        <div class="container">
+            <h2 class="section-title">ម៉ឺនុយ</h2>
+            
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">ទាំងអស់</button>
+                <button class="category-btn" data-category="coffee">កាហ្វេ</button>
+                <button class="category-btn" data-category="tea">តែ</button>
+                <button class="category-btn" data-category="pastry">នំ</button>
+            </div>
+            
+            <div class="menu-items">
+                <!-- Coffee Items -->
+                <div class="menu-item" data-category="coffee">
+                    <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="កាហ្វេខ្មែរ">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>កាហ្វេខ្មែរ</h3>
+                            <span class="price">៥,០០០៛</span>
+                        </div>
+                        <p>កាហ្វេដែលធ្វើពីគ្រាប់កាហ្វេខ្មែរដែលមានគុណភាពខ្ពស់</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="coffee">
+                    <img src="https://s5.kh1.co/__image/w=1200,h=630,q=100/20/20771b4f05c14131a52da9323c5f0226234f1ae1.jpg" alt="កាហ្វេទឹកដោះគោ">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>កាហ្វេទឹកដោះគោ</h3>
+                            <span class="price">៦,៥០០៛</span>
+                        </div>
+                        <p>កាហ្វេជាមួយទឹកដោះគោស្រស់</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="coffee">
+                    <img src="https://images.deliveryhero.io/image/fd-kh/products/2857917.jpg?width=%s" alt="កាហ្វេការ៉ាមែល">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>កាហ្វេការ៉ាមែល</h3>
+                            <span class="price">៧,៥០០៛</span>
+                        </div>
+                        <p>កាហ្វេជាមួយសូស៍ការ៉ាមែលដ៏ឈ្ងុយឆ្ងាញ់</p>
+                    </div>
+                </div>
+                
+                <!-- Tea Items -->
+                <div class="menu-item" data-category="tea">
+                    <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80" alt="តែក្រវាញ់">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>តែក្រវាញ់</h3>
+                            <span class="price">៤,០០០៛</span>
+                        </div>
+                        <p>តែក្រវាញ់ធម្មជាតិដែលមានរសជាតិឈ្ងុយ</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="tea">
+                    <img src="https://images.deliveryhero.io/image/fd-kh/products/1732987.jpg?width=%s" alt="តែទឹកដោះគោ">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>តែទឹកគុជដោះគោ</h3>
+                            <span class="price">៥,៥០០៛</span>
+                        </div>
+                        <p>តែជាមួយទឹកដោះគោស្រស់</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="tea">
+                    <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1964&q=80" alt="តែខ្មៅ">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>តែខ្មៅ</h3>
+                            <span class="price">៣,៥០០៛</span>
+                        </div>
+                        <p>តែខ្មៅធម្មជាតិដែលមានរសជាតិខ្លាំង</p>
+                    </div>
+                </div>
+                
+                <!-- Pastry Items -->
+                <div class="menu-item" data-category="pastry">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDiqhfqGob2r0NppT8cXwvIOCu37GvDyUYRA&s" alt="នំប៉័ង">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>នំប៉័ង</h3>
+                            <span class="price">៣,០០០៛</span>
+                        </div>
+                        <p>នំប៉័ងស្រស់ដែលធ្វើថ្មីរាល់ថ្ងៃ</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="pastry">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1989&q=80" alt="នំខេក">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>នំខេក</h3>
+                            <span class="price">៤,៥០០៛</span>
+                        </div>
+                        <p>នំខេកដែលមានរសជាតិដ៏ឆ្ងាញ់</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item" data-category="pastry">
+                    <img src="https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="នំបង្អែម">
+                    <div class="menu-item-content">
+                        <div class="menu-item-title">
+                            <h3>នំបង្អែម</h3>
+                            <span class="price">៥,០០០៛</span>
+                        </div>
+                        <p>នំបង្អែមខ្មែរបុរាណដែលមានរសជាតិពិសេស</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page">
+        <div class="container">
+            <h2 class="section-title">ទំនាក់ទំនង</h2>
+            
+            <div class="contact-content">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">ឈ្មោះ</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">លេខទូរស័ព្ទ</label>
+                            <input type="tel" id="phone" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">សារ</label>
+                            <textarea id="message" class="form-control" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">ផ្ញើសារ</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i>📍</i>
+                        <div>
+                            <h3>ទីតាំង</h3>
+                            <p>ផ្លូវម៉ៅសេទុង, សង្កាត់បឹងកេងកង, ខណ្ឌទួលគោក, រាជធានីភ្នំពេញ</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i>📞</i>
+                        <div>
+                            <h3>លេខទូរស័ព្ទ</h3>
+                            <p>+855 12 345 678</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i>🕒</i>
+                        <div>
+                            <h3>ម៉ោងបើក</h3>
+                            <p>ច័ន្ទ - សៅរ៍: ៦:០០ - ២២:០០</p>
+                            <p>អាទិត្យ: ៦:០០ - ២១:០០</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3909.0139082838576!2d104.8808949141225!3d11.550859791798975!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310951add5e2cd81%3A0x171e0b69c7c6f7ba!2sPhnom%20Penh%2C%20Cambodia!5e0!3m2!1sen!2sus!4v1647429956787!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>កាហ្វេខ្មែរ</h3>
+                    <p>កន្លែងដែលអ្នកអាចរីករាយជាមួយកាហ្វេឆ្ងាញ់ៗ និងបរិយាកាសស្រស់ស្អាត</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>ទំនាក់ទំនង</h3>
+                    <p>ផ្លូវម៉ៅសេទុង, ភ្នំពេញ</p>
+                    <p>+855 12 345 678</p>
+                    <p>info@khmercafe.com</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>តាមដានយើង</h3>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i>f</i></a>
+                        <a href="#" title="Telegram"><i>t</i></a>
+                        <a href="#" title="Instagram"><i>i</i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 កាហ្វេខ្មែរ. រក្សាសិទ្ធិគ្រប់យ៉ាង.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-links a, .logo, .btn[data-page]');
+            const pages = document.querySelectorAll('.page');
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinksContainer = document.getElementById('navLinks');
+            
+            // Navigation click handler
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    // Hide all pages
+                    pages.forEach(page => {
+                        page.classList.remove('active');
+                    });
+                    
+                    // Show target page
+                    document.getElementById(targetPage).classList.add('active');
+                    
+                    // Close mobile menu if open
+                    navLinksContainer.classList.remove('active');
+                });
+            });
+            
+            // Mobile menu toggle
+            menuToggle.addEventListener('click', function() {
+                navLinksContainer.classList.toggle('active');
+            });
+            
+            // Menu category filtering
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const menuItems = document.querySelectorAll('.menu-item');
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // Show/hide menu items based on category
+                    menuItems.forEach(item => {
+                        if (category === 'all' || item.getAttribute('data-category') === category) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Contact form submission
+            const contactForm = document.getElementById('contactForm');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value;
+                const phone = document.getElementById('phone').value;
+                const message = document.getElementById('message').value;
+                
+                // In a real application, you would send this data to a server
+                // For this example, we'll just show an alert
+                alert(`សូមអរគុណ ${name}! សាររបស់អ្នកត្រូវបានទទួល។ យើងនឹងទាក់ទងទៅលេខ ${phone} ឆាប់ៗនេះ។`);
+                
+                // Reset form
+                contactForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
